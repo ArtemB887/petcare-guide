@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Поради з догляду за тваринами</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #logo-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        #animated-logo {
+            width: 150px;
+            height: auto;
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+
+<main id="content">
+    <div id="score-display">
+        Бали: <span id="score-counter-value">0</span>
+    </div>
+
+    <div id="logo-wrapper">
+        <img id="animated-logo" src="logo.jpg" alt="PetCare Logo">
+    </div>
+
+    <section id="main-screen">
+        <header>
+            <h1>PetCare Guide</h1>
+            <p>Ваш помічник у світі догляду за улюбленцями. Оберіть розділ:</p>
+        </header>
+        <div class="main-options">
+            <button onclick="navigateTo('profile')">Мій Профіль</button>
+            <button onclick="navigateTo('characters')">Каталог Тварин</button>
+            <button onclick="navigateTo('deck-builder')">Раціон Харчування</button>
+            <button onclick="navigateTo('facts')">Корисні Поради</button>
+            <button onclick="navigateTo('quiz')">Тест Знань</button>
+            <button onclick="navigateTo('missions')">Місії</button>
+            <button onclick="navigateTo('leaderboard')">Рейтинг</button>
+            <button onclick="navigateTo('roulette')">Порада Дня</button>
+        </div>
+    </section>
+    
+    <section id="deck-builder-screen" style="display: none;">
+        <header>
+            <h1> Конструктор Раціону</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div class="deck-builder-container">
+            <h2>Складіть денне меню</h2>
+            <div class="deck-slots">
+                <div class="slot empty" data-index="0">Продукт 1</div>
+                <div class="slot empty" data-index="1">Продукт 2</div>
+                <div class="slot empty" data-index="2">Продукт 3</div>
+                <div class="slot empty" data-index="3">Продукт 4</div>
+                <div class="slot empty" data-index="4">Продукт 5</div>
+                <div class="slot empty" data-index="5">Продукт 6</div>
+                <div class="slot empty" data-index="6">Продукт 7</div>
+                <div class="slot empty" data-index="7">Продукт 8</div>
+            </div>
+<div class="deck-analytics" style="margin-top: 20px; font-size: 18px;">
+    Загальна поживність: <span id="elixir-avg" style="font-weight: bold;">0</span>
+    <div id="ration-status" style="margin-top: 10px; font-weight: bold;"></div>
+</div>            <div style="margin-top: 15px;">
+                <button id="save-deck-btn">Зберегти раціон</button>
+                <button onclick="clearDeck()" style="background-color: #e74c3c;">Очистити все</button>
+            </div>
+            <hr>
+            <h3>Доступні продукти</h3>
+            <div class="card-selection-list">
+                <div class="card" data-elixir="3" data-name="Dry Food">Сухий корм</div>
+                <div class="card" data-elixir="5" data-name="Meat">М'ясо (яловичина)</div>
+                <div class="card" data-elixir="1" data-name="Water">Свіжа вода</div>
+                <div class="card" data-elixir="4" data-name="Wet Food">Вологий корм</div>
+                <div class="card" data-elixir="2" data-name="Vegetables">Овочі</div>
+                <div class="card" data-elixir="6" data-name="Fish">Риба</div>
+                <div class="card" data-elixir="3" data-name="Vitamins">Вітаміни</div>
+                <div class="card" data-elixir="4" data-name="Cereals">Каші</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="characters-screen" style="display: none;">
+        <header>
+            <h1>Каталог Тварин</h1>
+            <p>Дізнайтеся більше про різні породи та види ваших улюбленців.</p>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div class="category-filters" style="text-align: center; margin-bottom: 20px;">
+            <button onclick="filterAnimals('Всі')">Всі</button>
+            <button onclick="filterAnimals('Собака')">Собаки</button>
+            <button onclick="filterAnimals('Кіт')">Коти</button>
+            <button onclick="filterAnimals('Гризун')">Гризуни</button>
+            <button onclick="filterAnimals('Птах')">Птахи</button>
+            <button onclick="filterAnimals('Інше')">Інші</button>
+        </div>
+        <div id="animal-list" class="character-list"></div>
+    </section>
+
+    <section id="facts-screen" style="display: none;">
+        <header>
+            <h1>Корисні поради</h1>
+            <p>Збірка найважливіших знань для власників тварин.</p>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div id="tips-list" class="character-list"></div>
+    </section>
+
+    <section id="quiz-screen" style="display: none;">
+        <header>
+            <h1>Тест на знання тварин</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div id="quiz-container"></div>
+    </section>
+
+    <section id="missions-screen" style="display: none;" class="missions-screen">
+        <header>
+            <h1> Завдання дня</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <ul class="missions-list">
+            <li><strong>Вивчити 3 породи</strong> → <span class="reward">+10 балів</span></li>
+            <li><strong>Переглянути деталі 5 разів</strong> → <span class="reward">+20 балів</span></li>
+            <li><strong>Пройти одне питання тесту</strong> → <span class="reward">+5 балів</span></li>
+        </ul>
+    </section>
+
+    <section id="leaderboard-screen" style="display: none;">
+        <header>
+            <h1>🏆 Рейтинг знавців</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div id="leaderboard"></div>
+    </section>
+
+    <section id="profile-screen" style="display: none;">
+        <header>
+            <h1>👤 Мій Профіль</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div id="auth-container" style="max-width: 400px; margin: 20px auto; padding: 20px; background-color: #f0f0f0; border-radius: 8px;">
+            <h2>Авторизація</h2>
+            <input type="text" id="username-input" placeholder="Ім'я користувача">
+            <input type="password" id="password-input" placeholder="Пароль">
+            <button onclick="registerUser()">Реєстрація</button>
+            <button onclick="loginUser()">Увійти</button>
+            <p id="auth-message"></p>
+        </div>
+        <div id="user-info" style="display: none; text-align: center;">
+            <h2>Вітаємо, <span id="display-username"></span>!</h2>
+            <p>Ваші бали: <span id="profile-score">0</span></p>
+            <button onclick="logoutUser()">Вийти</button>
+        </div>
+    </section>
+
+    <section id="roulette-screen" style="display: none;">
+        <header>
+            <h1> Порада Дня</h1>
+            <button onclick="navigateTo('main')">Назад</button>
+        </header>
+        <div class="roulette-container">
+            <div class="roulette-pointer"></div>
+            <canvas id="wheel-canvas" width="400" height="400"></canvas>
+            <button id="spin-button" onclick="spinWheel()">Отримати пораду!</button>
+            <div id="roulette-result" style="margin-top: 20px; padding: 15px; border-radius: 8px; background: #fdfbf7; display: none;"></div>
+        </div>
+    </section>
+</main>
+
+<button id="toggle-music">🔈 Музика</button>
+<script src="script.js" defer></script>
+</body>
+</html>
